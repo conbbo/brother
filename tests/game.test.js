@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, stepGame, waveDuration, buyShopItem, chooseUpgrade, attackInterval, recycleWeapon, rollShop, combineWeapons, nextWave, rerollUpgrades, chooseCrateReward, sellCrateReward } from '../src/game.js';
+import { createGame, stepGame, waveDuration, buyShopItem, chooseUpgrade, attackInterval, recycleWeapon, rollShop, combineWeapons, nextWave, rerollUpgrades, chooseCrateReward, sellCrateReward, experienceRequired, experienceProgress, restartRun } from '../src/game.js';
 
 test('wave timings follow the published Crash Zone table', () => {
   assert.equal(waveDuration(1), 20);
@@ -43,6 +43,27 @@ test('pickup increases materials and grants a level choice at the wave boundary'
   chooseUpgrade(game, 0);
   assert.ok(game.stats.damage > damage);
   assert.equal(game.phase, 'shop');
+});
+
+test('classic levels from XP, grants max HP and resolves four upgrade choices before shopping', () => {
+  const game = createGame(1, 'ranger');
+  const hp = game.stats.maxHp;
+  game.pickups.push({ kind: 'material', x: game.player.x, y: game.player.y, value: 25 });
+  game.waveTime = game.duration - 0.01;
+  stepGame(game, 0.02, { x: 0, y: 0 });
+  assert.equal(experienceRequired(1), 16);
+  assert.equal(game.level, 2);
+  assert.equal(game.experience, 9);
+  assert.equal(game.stats.maxHp - hp, 1);
+  assert.equal(game.upgrades.length, 4);
+  chooseUpgrade(game, 0);
+  assert.equal(game.phase, 'shop');
+});
+
+test('experience HUD accounts for pending level-ups during combat', () => {
+  const game = createGame(1);
+  game.experience = 50;
+  assert.deepEqual(experienceProgress(game), { level: 3, experience: 9, required: 36 });
 });
 
 test('shop purchase adds a separate weapon so two matching weapons can combine', () => {
@@ -301,13 +322,13 @@ test('picked up crates wait for settlement and offer two distinct item choices',
   assert.equal(game.inventory.length, 1);
 });
 
-test('upgrade rerolls spend materials and replace the three choices', () => {
+test('upgrade rerolls spend materials and replace the four classic choices', () => {
   const game = createGame(1);
   game.phase = 'upgrade'; game.materials = 10;
   game.upgrades = [{ id: 'old', apply: () => {} }];
   assert.equal(rerollUpgrades(game), true);
   assert.equal(game.materials, 9);
-  assert.equal(game.upgrades.length, 3);
+  assert.equal(game.upgrades.length, 4);
   assert.ok(game.upgrades.every(upgrade => upgrade.id !== 'old'));
   game.materials = 0;
   assert.equal(rerollUpgrades(game), false);
@@ -415,9 +436,34 @@ test('classic materials are experience and harvesting pays at wave end', () => {
   game.pickups.push({ kind: 'material', x: game.player.x, y: game.player.y, value: 5 });
   game.waveTime = game.duration - 0.01;
   stepGame(game, 0.02, { x: 0, y: 0 });
-  assert.equal(game.experience, 5);
+  assert.equal(game.experience, 9);
   assert.equal(game.materials, 25);
   assert.equal(game.stats.harvesting, 16);
+});
+
+test('the complete run loop restarts with clean run state', () => {
+  const game = createGame(1, 'ranger');
+  game.phase = 'shop';
+  game.materials = 100;
+  game.shop = [{ kind: 'weapon', id: 'pistol', tier: 1, price: 10, sold: false }];
+  assert.equal(buyShopItem(game, 0), true);
+  nextWave(game);
+  assert.equal(game.wave, 2);
+  assert.equal(game.phase, 'combat');
+  game.wave = 20;
+  game.duration = 90;
+  game.waveTime = 89.99;
+  game.enemies = [];
+  game.spawnQueue = [];
+  stepGame(game, 0.02, { x: 0, y: 0 });
+  assert.equal(game.phase, 'victory');
+  const restarted = restartRun(game);
+  assert.equal(restarted.wave, 1);
+  assert.equal(restarted.level, 1);
+  assert.equal(restarted.materials, 0);
+  assert.equal(restarted.weapons.length, 1);
+  assert.equal(restarted.shop.length, 0);
+  assert.equal(restarted.enemies.length, 0);
 });
 
 test('classic chests grant items directly and sandbox keeps choices', () => {

@@ -7,7 +7,7 @@ export const WEAPONS = {
   fist: { name: '拳套', icon: '🥊', type: 'melee', damage: 10, cooldown: 0.7, range: 105, price: 15, color: '#f1c89b', category: 'unarmed', arc: 1.5 },
   spear: { name: '长矛', icon: '🔱', type: 'melee', damage: 18, cooldown: 1.35, range: 205, price: 30, color: '#e2d6a5', arc: 0.42 },
   axe: { name: '战斧', icon: '🪓', type: 'melee', damage: 25, cooldown: 1.55, range: 150, price: 38, color: '#f3ad83', arc: 1.7 },
-  pistol: { name: '手枪', icon: '🔫', type: 'ranged', damage: 16, cooldown: 1.05, range: 450, price: 22, color: '#ffe59a', pierce: 1 },
+  pistol: { name: '手枪', icon: '🔫', type: 'ranged', damage: 16, cooldown: 1.2, range: 450, price: 22, color: '#ffe59a', pierce: 1 },
   smg: { name: '冲锋枪', icon: '💥', type: 'ranged', damage: 5, cooldown: 0.18, range: 380, price: 35, color: '#ffb68c' },
   shotgun: { name: '霰弹枪', icon: '💨', type: 'ranged', damage: 9, cooldown: 1.25, range: 310, price: 45, color: '#efc78c', pellets: 5 },
   revolver: { name: '左轮', icon: '🔫', type: 'ranged', damage: 42, cooldown: 1.65, range: 520, price: 52, color: '#f4e2b1', pierce: 2 },
@@ -144,6 +144,14 @@ export function effectiveWeaponStats(game, weapon) {
 
 export function waveDuration(wave, endless = false) { return wave === 20 && !endless ? 90 : Math.min(60, 15 + wave * 5); }
 export function attackInterval(base, attackSpeed) { return base / (1 + Math.max(-90, attackSpeed) / 100); }
+export function experienceRequired(level) { return (level + 3) ** 2; }
+export function experienceProgress(game) {
+  let level = game.level;
+  let experience = game.experience;
+  let required = experienceRequired(level);
+  while (experience >= required) { experience -= required; level++; required = experienceRequired(level); }
+  return { level, experience, required };
+}
 
 export function createGame(seed = Date.now(), characterId = 'balanced', danger = 0, options = {}) {
   if (typeof options === 'boolean') options = { endless: options, mode: 'sandbox' };
@@ -158,15 +166,18 @@ export function createGame(seed = Date.now(), characterId = 'balanced', danger =
     mode, characterId, danger: difficulty, endless, difficultyMultiplier: 1 + difficulty * 0.18, spawnInterval: Math.max(0.16, 0.6 - difficulty * 0.055),
     seed, rng: seed >>> 0, width: 1200, height: 700, phase: 'combat', wave: 1,
     waveTime: 0, duration: 20, spawnTime: 0, treeSpawned: false, spawnQueue: [],
-    player: { x: 600, y: 350, radius: 18, hp: 40, invulnerable: 0 },
-    stats: { maxHp: 40, speed: 315, speedStat: 5, damage: 0, meleeDamage: 0, rangedDamage: 0, elementalDamage: 0, attackSpeed: 0, armor: 0, range: 0, pickupRange: 180, crit: 3, dodge: 0, regeneration: 0.25, lifesteal: 0, harvesting: 0, luck: 0 },
+    player: { x: 600, y: 350, radius: 18, hp: 60, invulnerable: 0 },
+    stats: { maxHp: 60, speed: 315, speedStat: 5, damage: 0, meleeDamage: 0, rangedDamage: 0, elementalDamage: 0, attackSpeed: 0, armor: 0, range: 0, pickupRange: 180, crit: 3, dodge: 0, regeneration: 0.25, lifesteal: 0, harvesting: 0, luck: 0 },
     playerMechanics: { dash: false, lightning: 0, barrier: false }, abilityTimer: 0, dashCooldown: 0,
     weapons: (classic ? character.startingWeapons || [character.weaponChoices[0]] : startingArsenal(characterId)).map(id => ({ id, tier: 1, cooldown: 0.2, angle: 0, flash: 0 })),
     enemies: [], projectiles: [], enemyProjectiles: [], pickups: [], effects: [], hazards: [], shop: [], upgrades: [], inventory: [],
     pendingCrates: 0, crateChoices: [], crateSellPrice: 0,
-    materials: 0, experience: 0, specialMaterials: 0, level: 1, kills: 0, nextId: 1, shopLocked: false, shake: 0, alienEyesTimer: 3,
+    materials: 0, experience: 0, specialMaterials: 0, level: 1, pendingUpgrades: 0, kills: 0, nextId: 1, shopLocked: false, shake: 0, alienEyesTimer: 3,
   };
+  game.initialWeapons = game.weapons.map(weapon => ({ ...weapon }));
   character.apply(game.stats, game);
+  if (classic) { game.stats.maxHp += 20; }
+  game.player.hp = game.stats.maxHp;
   if (classic && character.startingItems) game.startingItems = [...character.startingItems];
   if (game.startingItems) for (const id of game.startingItems) if (gameItems(game)[id]) grantItem(game, gameItems(game)[id]);
   game.debugSpawn = type => spawnEnemy(game, type);
@@ -183,10 +194,14 @@ function nearest(game, range) {
 }
 function spawnEnemy(game, type) {
   const edge = Math.floor(random(game) * 4);
-  const x = edge === 0 ? 35 : edge === 1 ? game.width - 35 : 70 + random(game) * 1060;
-  const y = edge === 2 ? 35 : edge === 3 ? game.height - 35 : 60 + random(game) * 580;
+  let x = edge === 0 ? 35 : edge === 1 ? game.width - 35 : 70 + random(game) * 1060;
+  let y = edge === 2 ? 35 : edge === 3 ? game.height - 35 : 60 + random(game) * 580;
+  if (type !== 'tree' && Math.hypot(x - game.player.x, y - game.player.y) < 300) {
+    x = game.player.x < game.width / 2 ? game.width - 35 : 35;
+    y = game.player.y < game.height / 2 ? game.height - 35 : 35;
+  }
   const base = ENEMIES[type]; const scale = (1 + (game.wave - 1) * 0.2) * game.difficultyMultiplier;
-  const earlyRelief = game.mode === 'classic' && game.wave <= 5 ? 0.8 : 1;
+  const earlyRelief = game.mode === 'classic' && game.wave <= 5 ? 0.65 : 1;
   const hp = Math.ceil(base.hp * scale * earlyRelief * (1 + (game.enemyHealthBonus || 0) / 100) * (type === 'boss' && game.wave === 20 ? 1.8 : 1));
   const enemy = { id: game.nextId++, type, x, y, hp, maxHp: hp, speed: base.speed * (1 + game.wave * 0.012), damage: Math.round(base.damage * (1 + game.wave * 0.1) * (1 + (game.danger - 1) * 0.12)), radius: base.radius, dead: false, hit: 0, attackCooldown: 1.2, chargeCooldown: 2.5, chargeTime: 0, chargeShotTimer: 0, chargeShotsLeft: 0, windup: 0, burn: 0, burnTick: 0, shield: type === 'guardian' ? 3 : 0, fuse: -1 };
   game.enemies.push(enemy); return enemy;
@@ -224,7 +239,8 @@ function hurtPlayer(game, amount, sourceType = 'chaser') {
   if (game.player.shield > 0) { game.player.shield = 0; game.player.invulnerable = 0.6; game.effects.push({ type: 'text', x: game.player.x, y: game.player.y - 25, text: '护盾抵挡', life: 0.8 }); return; }
   if (random(game) < game.stats.dodge / 100) { game.effects.push({ type: 'text', x: game.player.x, y: game.player.y - 25, text: '闪避', life: 0.7 }); if (game.dodgeHeal && random(game) < 0.5) game.player.hp = Math.min(game.stats.maxHp, game.player.hp + game.dodgeHeal); return; }
   const reduction = game.stats.armor >= 0 ? 15 * game.stats.armor / (100 + 15 * game.stats.armor) : -0.6 * game.stats.armor;
-  game.player.hp -= Math.max(1, Math.round(amount * (1 - reduction))); game.player.invulnerable = 0.55; game.shake = 0.35;
+  const earlyDamage = game.mode === 'classic' && game.wave <= 5 && sourceType === 'chaser' ? 0.8 : 1;
+  game.player.hp -= Math.max(1, Math.round(amount * earlyDamage * (1 - reduction))); game.player.invulnerable = 0.55; game.shake = 0.35;
   game.effects.push({ type: 'hurt', x: game.player.x, y: game.player.y, life: 0.35 });
 }
 function dashPlayer(game, x, y) {
@@ -244,7 +260,8 @@ function updatePlayerMechanics(game, dt) {
 function fireWeapons(game, dt) {
   for (const weapon of game.weapons) {
     const data = WEAPONS[weapon.id]; weapon.cooldown -= dt; weapon.flash = Math.max(0, weapon.flash - dt);
-    const target = nearest(game, data.range + game.stats.range + (data.type === 'melee' ? 0 : 80));
+    const earlyRange = game.mode === 'classic' && game.wave <= 5 && data.type === 'melee' ? 45 : 0;
+    const target = nearest(game, data.range + earlyRange + game.stats.range + (data.type === 'melee' ? 0 : 80));
     if (target) weapon.angle = Math.atan2(target.y - game.player.y, target.x - game.player.x);
     if (weapon.cooldown > 0 || !target) continue;
     const synergy = effectiveWeaponStats(game, weapon);
@@ -255,7 +272,7 @@ function fireWeapons(game, dt) {
       const pellets = data.pellets || 1;
       for (let index = 0; index < pellets; index++) { const angle = weapon.angle + (index - (pellets - 1) / 2) * 0.14; game.projectiles.push({ x: game.player.x, y: game.player.y, vx: Math.cos(angle) * 760, vy: Math.sin(angle) * 760, damage, life: 0.8, hit: new Set(), remaining: data.pierce || 0, color: data.color, burn: data.burn, chain: data.chain }); }
     } else {
-      for (const enemy of game.enemies) { const dx = enemy.x - game.player.x; const dy = enemy.y - game.player.y; const angle = Math.atan2(dy, dx); const delta = Math.atan2(Math.sin(angle - weapon.angle), Math.cos(angle - weapon.angle)); if (Math.hypot(dx, dy) < data.range + game.stats.range / 2 && Math.abs(delta) < (data.arc || 1.1)) { damageEnemy(game, enemy, damage); if (game.itemBurn) igniteEnemy(game, enemy); } }
+      for (const enemy of game.enemies) { const dx = enemy.x - game.player.x; const dy = enemy.y - game.player.y; const angle = Math.atan2(dy, dx); const delta = Math.atan2(Math.sin(angle - weapon.angle), Math.cos(angle - weapon.angle)); if (Math.hypot(dx, dy) < data.range + earlyRange + game.stats.range / 2 && Math.abs(delta) < (data.arc || 1.1)) { damageEnemy(game, enemy, damage); if (game.itemBurn) igniteEnemy(game, enemy); } }
     }
   }
 }
@@ -287,7 +304,8 @@ function rollUpgrades(game) {
       : upgrade.apply,
   })) : [...UPGRADES];
   game.upgrades = [];
-  while (game.upgrades.length < 3) game.upgrades.push(pool.splice(Math.floor(random(game) * pool.length), 1)[0]);
+  const count = game.mode === 'classic' ? 4 : 3;
+  while (game.upgrades.length < count) game.upgrades.push(pool.splice(Math.floor(random(game) * pool.length), 1)[0]);
 }
 function openCrate(game) {
   game.materials += game.crateMaterials || 0;
@@ -301,10 +319,22 @@ function openCrate(game) {
 }
 function endWave(game) {
   for (const pickup of game.pickups) if (pickup.kind === 'material') { game.materials += pickup.value; game.experience += pickup.value; }
-  if (game.mode === 'classic') { game.materials += game.stats.harvesting; game.stats.harvesting = Math.floor(game.stats.harvesting * 0.8); }
-  game.pickups = []; game.enemies = []; game.projectiles = []; game.enemyProjectiles = []; game.hazards = []; game.level++;
-  if (!game.upgrades.length) rollUpgrades(game);
-  game.phase = 'upgrade';
+  if (game.mode === 'classic') {
+    game.materials += game.stats.harvesting; game.experience += game.stats.harvesting;
+    game.stats.harvesting = Math.floor(game.stats.harvesting * 0.8);
+    while (game.experience >= experienceRequired(game.level)) {
+      game.experience -= experienceRequired(game.level);
+      game.level++;
+      game.pendingUpgrades++;
+      game.stats.maxHp++;
+      game.player.hp++;
+    }
+  } else game.level++;
+  game.pickups = []; game.enemies = []; game.projectiles = []; game.enemyProjectiles = []; game.hazards = [];
+  if (!game.upgrades.length && (game.mode !== 'classic' || game.pendingUpgrades > 0)) rollUpgrades(game);
+  game.phase = game.upgrades.length ? 'upgrade' : game.pendingCrates > 0 && game.mode !== 'classic' ? 'crate' : 'shop';
+  if (game.phase === 'crate') prepareCrateChoices(game);
+  else if (game.phase === 'shop') rollShop(game);
 }
 function moveEnemy(game, enemy, dt) {
   const dx = game.player.x - enemy.x; const dy = game.player.y - enemy.y; const distance = Math.hypot(dx, dy) || 1;
@@ -346,7 +376,8 @@ export function stepGame(game, dt, input = { x: 0, y: 0 }) {
   const bossWave = game.wave % 10 === 0;
   if (bossWave && !game.bossSpawned) { spawnEnemy(game, 'boss'); game.bossSpawned = true; }
   if (!game.treeSpawned && game.waveTime > 3) { const tree = spawnEnemy(game, 'tree'); tree.x = 160 + random(game) * 880; tree.y = 100 + random(game) * 500; game.treeSpawned = true; }
-  if (!bossWave && game.spawnTime <= 0) {
+  const earlyCapacity = game.mode === 'classic' && game.wave <= 5 ? 4 + game.wave : Infinity;
+  if (!bossWave && game.spawnTime <= 0 && game.enemies.filter(enemy => enemy.type !== 'tree').length < earlyCapacity) {
     const roll = random(game); let type = 'chaser';
     if (game.wave >= 3 && roll < 0.16) type = 'charger';
     else if (game.wave >= 4 && roll < 0.25) type = 'shooter';
@@ -354,7 +385,7 @@ export function stepGame(game, dt, input = { x: 0, y: 0 }) {
     else if (game.wave >= 5 && roll < 0.40) type = 'splitter';
     else if (game.wave >= 4 && roll < 0.56) type = 'brute';
     else if (game.wave >= 6 && roll > 0.97) type = 'elite';
-    spawnEnemy(game, type); game.spawnTime = Math.max(0.08, game.spawnInterval - game.wave * 0.018);
+    spawnEnemy(game, type); game.spawnTime = Math.max(0.08, game.spawnInterval * (game.mode === 'classic' && game.wave <= 5 ? 1.5 : 1) - game.wave * 0.018);
     if (game.wave >= 8 && random(game) < 0.2) spawnEnemy(game, 'chaser');
   }
   fireWeapons(game, dt);
@@ -400,7 +431,9 @@ function prepareCrateChoices(game) {
 export function chooseUpgrade(game, index) {
   if (game.phase !== 'upgrade' || !game.upgrades[index]) return false;
   game.upgrades[index].apply(game.stats, game); game.upgrades = [];
-  if (game.pendingCrates > 0) { game.phase = 'crate'; prepareCrateChoices(game); }
+  if (game.mode === 'classic') game.pendingUpgrades = Math.max(0, game.pendingUpgrades - 1);
+  if (game.pendingUpgrades > 0) rollUpgrades(game);
+  else if (game.pendingCrates > 0) { game.phase = 'crate'; prepareCrateChoices(game); }
   else enterShop(game);
   return true;
 }
@@ -453,6 +486,10 @@ export function rollShop(game) {
     if (index === 0 || random(game) < 0.5) { const id = chooseWeaponId(game); const tier = rollWeaponTier(game); return { kind: 'weapon', id, tier, price: shopWeaponPrice(game, id, tier), sold: false, locked: false }; }
     const items = game.mode === 'classic' ? availableClassicItems(game) : Object.values(ITEMS); const item = items[Math.floor(random(game) * items.length)]; return { kind: 'item', id: item.id, name: item.name, detail: item.detail, price: game.mode === 'classic' ? item.price : item.custom ? item.price : 14 + game.wave * 2, sold: false, locked: false };
   });
+  if (game.mode === 'classic' && game.wave === 1 && game.weapons.length && !game.shop[0].locked) {
+    const id = game.weapons[0].id;
+    if (!(game.characterId === 'ranger' && WEAPONS[id].type === 'melee')) game.shop[0] = { kind: 'weapon', id, tier: 1, price: shopWeaponPrice(game, id, 1), sold: false, locked: false };
+  }
 }
 export function buyShopItem(game, index) {
   const item = game.shop[index]; if (game.phase !== 'shop' || !item || item.sold || game.materials < item.price || item.kind === 'weapon' && game.weapons.length >= 6 || game.characterId === 'ranger' && item.kind === 'weapon' && WEAPONS[item.id].type === 'melee') return false;
@@ -464,4 +501,5 @@ export function buyShopItem(game, index) {
 }
 export function combineWeapons(game, index) { if (game.phase !== 'shop') return false; const weapon = game.weapons[index]; if (!weapon || weapon.tier >= 4) return false; const match = game.weapons.findIndex((candidate, i) => i !== index && candidate.id === weapon.id && candidate.tier === weapon.tier); if (match < 0) return false; game.weapons.splice(match, 1); game.weapons[match < index ? index - 1 : index].tier++; return true; }
 export function recycleWeapon(game, index) { const weapon = game.weapons[index]; if (game.phase !== 'shop' || !weapon || game.weapons.length <= 1) return false; game.materials += Math.floor(WEAPONS[weapon.id].price * 0.4 * weapon.tier); game.weapons.splice(index, 1); return true; }
+export function restartRun(game) { return createGame(game.seed, game.characterId, game.danger, { mode: game.mode, endless: game.endless }); }
 export function nextWave(game) { if (game.phase !== 'shop') return; game.lockedShop = game.shop.filter(item => item.locked && !item.sold); game.wave++; game.waveTime = 0; game.duration = waveDuration(game.wave, game.endless); game.spawnTime = 0; game.bossSpawned = false; game.treeSpawned = false; game.spawnQueue = []; game.player.hp = Math.min(game.stats.maxHp, game.player.hp + 3); game.phase = 'combat'; }

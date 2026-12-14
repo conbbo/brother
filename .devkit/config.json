@@ -3,10 +3,8 @@
   "policy": "reference",
   "commands": {
     "regression": [
-      "/Users/kongbo/.nvm/versions/node/v22.16.0/bin/node",
-      "--test",
-      "tests/custom.test.js",
-      "tests/game.test.js"
+      "npm",
+      "test"
     ]
   },
   "protectedPaths": [
@@ -16,6 +14,7 @@
   "maxRepairRounds": 2,
   "allowedPaths": [
     "src/",
+    "index.html",
     "AGENTS.md",
     "package.json"
   ]
