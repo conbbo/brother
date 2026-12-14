@@ -1,0 +1,45 @@
+{
+  "game": "Brotato base game, Crash Zone, Danger 0",
+  "version": 1,
+  "source": {
+    "kind": "community_wiki",
+    "url": "https://brotato.wiki.spellsandguns.com/Pistol",
+    "revision": "oldid=6783; Weapons index revision=8836; retrieved=2026-12-14",
+    "locator": "Pistol infobox, Attack Speed tier I",
+    "limitations": "Secondary source. The weapon index labels Patch 1.1.6.3; this specific Pistol page has no independent version declaration. Movement and complete attack-speed formulas require observed evidence."
+  },
+  "caseId": "BROTHER-REF-001",
+  "status": "reported",
+  "input": {
+    "weapon": "pistol",
+    "tier": 1,
+    "attackSpeed": 0
+  },
+  "expected": {
+    "tier1PistolBaseCooldownSeconds": 1.2
+  },
+  "tolerance": {
+    "tier1PistolBaseCooldownSeconds": 0
+  },
+  "unverified": [
+    "Movement speed and fixed-tick trajectories require original-game observation.",
+    "Negative attack speed, diminishing returns, and rounding behavior must not be inferred from the zero-attack-speed base value."
+  ],
+  "evidence": [
+    {
+      "path": ".devkit/evidence/references/pistol-oldid6783.html",
+      "sha256": "280ebb4387d115bdea54074eb27843066ac8997db8950e6dc6ec31fa4b52ccc9"
+    },
+    {
+      "path": ".devkit/evidence/references/wiki-weapons-rev8836.html",
+      "sha256": "aeb12ec19ba8028bf8ae600df03140a596dd8bfde06adac2a087227765eb762e"
+    },
+    {
+      "path": ".devkit/evidence/references/attack-speed-current.html",
+      "sha256": "bb23b4888a79dcc88686832e4e4cd31f66d0e09b59bc3249146a7ac800f6b376"
+    }
+  ],
+  "sha256": "0434f501af1d0678695759dc67a5164dd9ef418ed2f9b3162a773c3832058c24",
+  "approvedAt": "2026-12-14T07:56:04.196Z",
+  "approvedBy": "explicit-human-command"
+}

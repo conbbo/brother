@@ -2,9 +2,9 @@
   "id": "T-001",
   "title": "BROTHER-REF-001: align movement and tier-1 pistol cooldown",
   "type": "reference",
-  "status": "DRAFT",
+  "status": "NEEDS_HUMAN",
   "createdAt": "2026-12-14T07:54:24.315Z",
-  "updatedAt": "2026-12-14T07:54:24.316Z",
+  "updatedAt": "2026-12-14T07:56:04.491Z",
   "repairRounds": 0,
   "change": null
 }
