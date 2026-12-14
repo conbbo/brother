@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "policy": "reference",
+  "commands": {
+    "regression": [
+      "/Users/kongbo/.nvm/versions/node/v22.16.0/bin/node",
+      "--test",
+      "tests/custom.test.js",
+      "tests/game.test.js"
+    ]
+  },
+  "protectedPaths": [
+    ".devkit/cases/",
+    "tests/"
+  ],
+  "maxRepairRounds": 2,
+  "allowedPaths": [
+    "src/",
+    "AGENTS.md",
+    "package.json"
+  ]
+}

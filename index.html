@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+  <title>土豆兄弟 · 本地复刻 Demo</title><link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main>
+    <header><div><span class="eyebrow">REFERENCE / 01</span><h1>土豆兄弟 <small>本地复刻 Demo</small></h1></div><div class="header-actions"><button id="open-codex" class="codex-open">图鉴 / 自定义</button><span class="status"><i></i> <b id="character-name">全能者</b> · DANGER <b id="danger-level">1</b></span><button id="pause" title="空格键暂停">Ⅱ</button></div></header>
+    <section class="game-shell">
+      <div class="hud"><div><span>生命</span><strong id="hp">35 / 35</strong><div class="health"><i id="health"></i></div></div><div class="wave"><span id="game-mode">标准 · 20波</span><strong><b id="wave">01</b> <i id="wave-limit">/ 20</i></strong></div><div class="timer" id="timer">20</div><div class="currency"><span class="gem">◆</span><strong id="materials">0</strong><span>材料</span></div></div>
+      <div id="boss-hud" class="boss-hud hidden"><div><strong>异形首领</strong><span>BOSS</span></div><div class="boss-health"><i id="boss-health"></i></div></div>
+      <div class="canvas-wrap"><canvas id="game" width="1200" height="700"></canvas><div id="overlay" class="overlay hidden"></div></div>
+      <div class="bottom"><div id="weapons" class="weapons"></div><div class="controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <span>·</span> 自动攻击 <span>·</span> <kbd>SPACE</kbd> 暂停</div></div>
+      <div class="synergy-panel"><strong>武器羁绊</strong><div id="synergies"></div></div>
+      <div class="equipment"><div><span class="eyebrow">LOADOUT</span><strong>当前装备</strong><small>商店中点击武器卡可合成或回收</small></div><div id="inventory" class="inventory"></div></div>
+      <details class="stats-panel" open><summary>角色属性表 <span>查看生命、攻击、防御与经济属性</span></summary><div id="stats-grid"></div></details>
+      <details class="enemy-guide"><summary>怪物机制图鉴 <span id="encountered-count">本波遭遇 0 种</span></summary><div id="enemy-guide-list"></div></details>
+    <link rel="stylesheet" href="src/panels.css">
+    </section>
+    <footer><span>个人研究 · 非官方复刻 · 灰盒素材</span><span id="stats">伤害 +0% · 攻速 +0% · 护甲 0</span></footer>
+  </main>
+  <dialog id="codex"><div class="codex-header"><div><span class="eyebrow">COLLECTION & WORKSHOP</span><h2>图鉴与自定义工坊</h2></div><button id="close-codex" class="action">关闭</button></div><nav class="codex-tabs"><button data-tab="characters" class="active">角色</button><button data-tab="items">道具</button><button data-tab="weapons">武器</button><button data-tab="enemies">怪物</button></nav><div id="codex-content"></div></dialog>
+  <link rel="stylesheet" href="src/codex.css">
+  <script type="module" src="src/main.js"></script>
+</body></html>

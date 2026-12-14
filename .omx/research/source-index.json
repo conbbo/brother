@@ -1,0 +1,103 @@
+{
+  "retrieved_at": "2026-12-08T09:02:34.885Z",
+  "source_type": "community_wiki",
+  "wiki_text_license": "CC BY-SA 4.0",
+  "pages": [
+    {
+      "page": "main",
+      "url": "https://brotato.wiki.spellsandguns.com/Brotato_Wiki",
+      "revision": "7444",
+      "version": null,
+      "characters": 2267,
+      "local": ".omx/research/raw/wiki-main.html"
+    },
+    {
+      "page": "Weapons",
+      "url": "https://brotato.wiki.spellsandguns.com/Weapons",
+      "revision": "8836",
+      "version": "Patch 1.1.6.3",
+      "characters": 42310,
+      "local": ".omx/research/raw/wiki-Weapons.html"
+    },
+    {
+      "page": "Characters",
+      "url": "https://brotato.wiki.spellsandguns.com/Characters",
+      "revision": "8708",
+      "version": null,
+      "characters": 21889,
+      "local": ".omx/research/raw/wiki-Characters.html"
+    },
+    {
+      "page": "Items",
+      "url": "https://brotato.wiki.spellsandguns.com/Items",
+      "revision": "8883",
+      "version": null,
+      "characters": 34742,
+      "local": ".omx/research/raw/wiki-Items.html"
+    },
+    {
+      "page": "Stats",
+      "url": "https://brotato.wiki.spellsandguns.com/Stats",
+      "revision": "7813",
+      "version": null,
+      "characters": 9443,
+      "local": ".omx/research/raw/wiki-Stats.html"
+    },
+    {
+      "page": "Dangers",
+      "url": "https://brotato.wiki.spellsandguns.com/Dangers",
+      "revision": "8585",
+      "version": null,
+      "characters": 6016,
+      "local": ".omx/research/raw/wiki-Dangers.html"
+    },
+    {
+      "page": "Enemies",
+      "url": "https://brotato.wiki.spellsandguns.com/Enemies",
+      "revision": "8898",
+      "version": null,
+      "characters": 20723,
+      "local": ".omx/research/raw/wiki-Enemies.html"
+    },
+    {
+      "page": "Waves",
+      "url": "https://brotato.wiki.spellsandguns.com/Waves",
+      "revision": "8150",
+      "version": null,
+      "characters": 4181,
+      "local": ".omx/research/raw/wiki-Waves.html"
+    },
+    {
+      "page": "Progress",
+      "url": "https://brotato.wiki.spellsandguns.com/Progress",
+      "revision": "8581",
+      "version": null,
+      "characters": 14067,
+      "local": ".omx/research/raw/wiki-Progress.html"
+    },
+    {
+      "page": "Upgrades",
+      "url": "https://brotato.wiki.spellsandguns.com/Upgrades",
+      "revision": "7968",
+      "version": null,
+      "characters": 4878,
+      "local": ".omx/research/raw/wiki-Upgrades.html"
+    },
+    {
+      "page": "Shop",
+      "url": "https://brotato.wiki.spellsandguns.com/Shop",
+      "revision": "8034",
+      "version": null,
+      "characters": 16968,
+      "local": ".omx/research/raw/wiki-Shop.html"
+    },
+    {
+      "page": "Updates",
+      "url": "https://brotato.wiki.spellsandguns.com/Updates",
+      "revision": "8870",
+      "version": null,
+      "characters": 2691,
+      "local": ".omx/research/raw/wiki-Updates.html"
+    }
+  ]
+}
