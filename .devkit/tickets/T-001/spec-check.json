@@ -1,5 +1,9 @@
 {
-  "pass": true,
-  "issues": [],
-  "changedFiles": []
+  "pass": false,
+  "issues": [
+    "Out-of-scope changes: README.md"
+  ],
+  "changedFiles": [
+    "README.md"
+  ]
 }

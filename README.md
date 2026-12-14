@@ -44,3 +44,9 @@ npm start
 ```sh
 npm test
 ```
+
+## 对照交付工具
+
+本仓库使用本地 `devkit` 管理原作基准与验收。首次使用固定 Node `22.16.0`，在目标仓库运行 `devkit verify T-001`；详细命令见 `/Users/kongbo/data/git/kb/devkit/README.md`。
+
+当前 `T-001` 的 42 项普通回归测试通过，但一级手枪零攻速冷却为 `1.05s`，Wiki 报告的基准为 `1.2s`，故工单不能完成。移动和完整攻速公式仍需要原作实测证据，不以自制近似替代。
