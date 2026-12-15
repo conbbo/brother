@@ -1,1 +1,0 @@
-{"timestamp":"2026-12-14T04:12:47.077Z","type":"agent-turn-complete","thread_id":"01a23b1f-e271-74b2-b792-d164277c20f0","turn_id":"01a272c0-8ccf-7990-aeaf-ff6c4399ca3c","input_preview":"当前项目目录是什么？\n","input_message_count":39,"output_preview":"当前项目目录是：\n\n`/Users/kongbo/data/git/kb/brother`\n\nGitHub 发布目录为：\n\n`/tmp/brother-pages`"}

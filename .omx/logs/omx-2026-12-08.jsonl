@@ -1,5 +1,0 @@
-{"event":"session_start_reconciled","session_id":"01a23b1f-e271-74b2-b792-d164277c20f0","native_session_id":"01a23b1f-e271-74b2-b792-d164277c20f0","pid":16523,"timestamp":"2026-12-08T08:51:02.100Z","_ts":"2026-12-08T08:51:02.100Z"}
-{"event":"prompt_session_provenance_rejected","reason":"legacy_adoption_denied","producer":"native","selected_root_status":"preflight","relation":"pointer-alias","timestamp":"2026-12-08T08:51:02.323Z","_ts":"2026-12-08T08:51:02.323Z"}
-{"event":"prompt_session_provenance_rejected","reason":"legacy_adoption_denied","producer":"native","selected_root_status":"preflight","relation":"pointer-alias","timestamp":"2026-12-08T08:58:59.930Z","_ts":"2026-12-08T08:58:59.930Z"}
-{"event":"prompt_session_provenance_rejected","reason":"legacy_adoption_denied","producer":"native","selected_root_status":"preflight","relation":"pointer-alias","timestamp":"2026-12-08T09:00:16.209Z","_ts":"2026-12-08T09:00:16.209Z"}
-{"event":"prompt_session_provenance_rejected","reason":"legacy_adoption_denied","producer":"native","selected_root_status":"preflight","relation":"pointer-alias","timestamp":"2026-12-08T09:24:04.692Z","_ts":"2026-12-08T09:24:04.692Z"}
