@@ -1,0 +1,14 @@
+{
+  "id": "T-007",
+  "title": "修复前期可玩性：两波可通关，首店购买并合成当前武器，道具图鉴和合成提示可见；区分可玩性调整与原作依据。",
+  "type": "reference",
+  "status": "NEEDS_HUMAN",
+  "createdAt": "2026-12-14T11:37:10.439Z",
+  "updatedAt": "2026-12-14T11:40:59.761Z",
+  "repairRounds": 0,
+  "change": {
+    "status": "REQUESTED",
+    "reason": "用户明确授权修复前期可玩性、道具图鉴和合成可见性；承接已审批闭环与测试，新增对照和干净浏览器轨迹。证据路径为 .devkit/tickets/T-007/evidence/browser-final.trace 与 browser-final-wave2.png。",
+    "requestedAt": "2026-12-14T11:38:54.073Z"
+  }
+}

@@ -1,2 +1,10 @@
 .omx/research/raw/
 .playwright-cli/
+.devkit/tickets/*/evidence/
+.devkit/tickets/*/verdict.json
+.devkit/tickets/*/inspector*
+.devkit/tickets/T-005-candidate.tmp
+.omx/logs/
+.omx/state/
+.omx/metrics.json
+.omx-state-locks/

@@ -1,0 +1,11 @@
+{
+  "referenceVersion": 2,
+  "referenceSha256": "30e435970a3efbd208fa27fd4416e97ddcb279646ae426b897e5e124ae8878f2",
+  "caseId": "BROTHER-REF-002",
+  "checks": [
+    "regression",
+    "reference",
+    "scope",
+    "independent-inspection"
+  ]
+}

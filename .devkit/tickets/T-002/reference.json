@@ -1,0 +1,53 @@
+{
+  "game": "Brotato base game, Crash Zone, Danger 0",
+  "version": 2,
+  "source": {
+    "kind": "community_wiki",
+    "url": "https://brotato.wiki.spellsandguns.com/Experience",
+    "revision": "Experience oldid=7701; Upgrades oldid=7968; retrieved=2026-12-14",
+    "limitations": "Only XP thresholds, four upgrade choices and one max HP per level are source-backed. Shop, wave victory and restart are tested as functional loop contracts, not claimed as original-game exact behavior."
+  },
+  "caseId": "BROTHER-REF-002",
+  "status": "reported",
+  "input": {
+    "mode": "classic",
+    "character": "ranger",
+    "seed": 1,
+    "xpAndHarvestingAtWaveEnd": 25
+  },
+  "expected": {
+    "xpRequiredLevel1": 16,
+    "xpRequiredLevel2": 25,
+    "levelAfter25Xp": 2,
+    "remainingXp": 9,
+    "maxHpIncrease": 1,
+    "upgradeChoiceCount": 4,
+    "upgradePhase": "upgrade",
+    "shopPurchaseSucceeded": true,
+    "shopPhase": "shop",
+    "nextWave": 2,
+    "combatPhase": "combat",
+    "victoryPhase": "victory",
+    "restartWave": 1,
+    "restartMaterials": 0,
+    "restartLevel": 1
+  },
+  "tolerance": {},
+  "unverified": [
+    "Original-game enemy timeline, shop prices, exact upgrade rarity and boss behavior are outside this basic-loop comparison.",
+    "Browser UI and playable balance require a separate smoke test."
+  ],
+  "evidence": [
+    {
+      "path": ".devkit/evidence/references/experience-current.html",
+      "sha256": "7b72404690242693b6145fb40e5fa539b422225ea55d69dea7f071ca4d16dacf"
+    },
+    {
+      "path": ".devkit/evidence/references/wiki-upgrades-rev7968.html",
+      "sha256": "0395b457d362946e0515646f575ef2d125c422e6b81d8452f34a0220f25cdf3a"
+    }
+  ],
+  "sha256": "30e435970a3efbd208fa27fd4416e97ddcb279646ae426b897e5e124ae8878f2",
+  "approvedAt": "2026-12-14T10:59:06.747Z",
+  "approvedBy": "explicit-human-command"
+}

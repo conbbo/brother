@@ -1,0 +1,38 @@
+{
+  "game": "Brotato-inspired local replica, classic mode, Danger 0",
+  "version": "playability adjustment with two-wave deterministic smoke",
+  "source": {
+    "kind": "community_wiki",
+    "url": "https://brotato.wiki.spellsandguns.com/Pistol",
+    "revision": "oldid=6783; local browser smoke=2026-12-14",
+    "limitations": "Only pistol cooldown is secondary-source backed. Early-game difficulty, HP bonus and first-shop weapon guarantee are user-requested playability contracts, not original-game observations. Raw browser trace verifies two waves, item catalog and weapon combination."
+  },
+  "caseId": "BROTHER-REF-007",
+  "status": "reported",
+  "input": {
+    "mode": "classic",
+    "character": "balanced",
+    "seed": 1,
+    "firstWaveTicks": 1200,
+    "secondWaveTicks": 1800
+  },
+  "expected": {
+    "tier1PistolBaseCooldownSeconds": 1.2,
+    "firstWavePhase": "upgrade",
+    "firstWaveAffordsGuaranteedWeapon": true,
+    "firstShopWeaponCombined": true,
+    "secondWavePhase": "upgrade",
+    "startingHp": 87
+  },
+  "tolerance": {},
+  "unverified": [
+    "The adjusted early-game numbers are not claimed to match original-game difficulty.",
+    "Long-run 20-wave balance and full original-game enemy scaling remain unverified."
+  ],
+  "evidence": [
+    {
+      "path": ".devkit/evidence/references/pistol-oldid6783.html",
+      "sha256": "280ebb4387d115bdea54074eb27843066ac8997db8950e6dc6ec31fa4b52ccc9"
+    }
+  ]
+}

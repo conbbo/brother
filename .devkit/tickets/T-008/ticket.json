@@ -1,0 +1,14 @@
+{
+  "id": "T-008",
+  "title": "保留可玩性：完成前两波、首店购买合成和道具图鉴展示，明确这些难度调整不是原作实测。",
+  "type": "reference",
+  "status": "READY",
+  "createdAt": "2026-12-14T11:41:05.232Z",
+  "updatedAt": "2026-12-15T03:59:23.109Z",
+  "repairRounds": 0,
+  "change": {
+    "status": "REQUESTED",
+    "reason": "正式任务范围已补充承接已独立审查通过的T-002基线；本轮只新增经典前期可玩性、首店合成和图鉴，不扩大原作宣称。浏览器证据在T-008 evidence/browser-final.trace和browser-final-wave2.png。",
+    "requestedAt": "2026-12-14T11:47:45.786Z"
+  }
+}

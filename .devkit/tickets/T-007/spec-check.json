@@ -1,0 +1,29 @@
+{
+  "pass": false,
+  "issues": [
+    "Out-of-scope changes: .devkit/cases/BROTHER-REF-002.mjs, .devkit/cases/BROTHER-REF-003.mjs, .devkit/cases/BROTHER-REF-004.mjs, .devkit/cases/BROTHER-REF-005.mjs, .devkit/cases/BROTHER-REF-006.mjs, .devkit/cases/BROTHER-REF-007.mjs, .devkit/current.json, .omx/logs/omx-2026-12-14.jsonl, .omx/logs/turns-2026-12-14.jsonl, .omx/metrics.json, .omx/state/native-stop-state.json, .omx/state/session.json, .omx/state/subagent-tracking.json, .omx/state/tmux-hook-state.json, README.md, tests/game.test.js",
+    "Protected test/case changes require independent approval: .devkit/cases/BROTHER-REF-002.mjs, .devkit/cases/BROTHER-REF-003.mjs, .devkit/cases/BROTHER-REF-004.mjs, .devkit/cases/BROTHER-REF-005.mjs, .devkit/cases/BROTHER-REF-006.mjs, .devkit/cases/BROTHER-REF-007.mjs, tests/game.test.js"
+  ],
+  "changedFiles": [
+    ".devkit/cases/BROTHER-REF-002.mjs",
+    ".devkit/cases/BROTHER-REF-003.mjs",
+    ".devkit/cases/BROTHER-REF-004.mjs",
+    ".devkit/cases/BROTHER-REF-005.mjs",
+    ".devkit/cases/BROTHER-REF-006.mjs",
+    ".devkit/cases/BROTHER-REF-007.mjs",
+    ".devkit/current.json",
+    ".omx/logs/omx-2026-12-14.jsonl",
+    ".omx/logs/turns-2026-12-14.jsonl",
+    ".omx/metrics.json",
+    ".omx/state/native-stop-state.json",
+    ".omx/state/session.json",
+    ".omx/state/subagent-tracking.json",
+    ".omx/state/tmux-hook-state.json",
+    "README.md",
+    "index.html",
+    "src/game.js",
+    "src/main.js",
+    "src/style.css",
+    "tests/game.test.js"
+  ]
+}

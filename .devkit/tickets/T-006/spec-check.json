@@ -1,0 +1,21 @@
+{
+  "pass": false,
+  "issues": [
+    "Out-of-scope changes: README.md, tests/game.test.js, .devkit/cases/BROTHER-REF-002.mjs, .devkit/cases/BROTHER-REF-003.mjs, .devkit/cases/BROTHER-REF-004.mjs, .devkit/cases/BROTHER-REF-005.mjs, .devkit/cases/BROTHER-REF-006.mjs, .devkit/current.json",
+    "Protected test/case changes require independent approval: tests/game.test.js"
+  ],
+  "changedFiles": [
+    "README.md",
+    "index.html",
+    "src/game.js",
+    "src/main.js",
+    "src/style.css",
+    "tests/game.test.js",
+    ".devkit/cases/BROTHER-REF-002.mjs",
+    ".devkit/cases/BROTHER-REF-003.mjs",
+    ".devkit/cases/BROTHER-REF-004.mjs",
+    ".devkit/cases/BROTHER-REF-005.mjs",
+    ".devkit/cases/BROTHER-REF-006.mjs",
+    ".devkit/current.json"
+  ]
+}

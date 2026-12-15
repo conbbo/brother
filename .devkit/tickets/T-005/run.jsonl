@@ -1,0 +1,7 @@
+{"at":"2026-12-14T11:30:55.183Z","type":"created"}
+{"at":"2026-12-14T11:31:03.939Z","type":"status","status":"RESEARCHING","reason":"Candidate reference registered"}
+{"at":"2026-12-14T11:31:03.985Z","type":"status","status":"SPEC_READY","reason":"Reference v1 approved"}
+{"at":"2026-12-14T11:31:04.030Z","type":"status","status":"CHANGE_REQUESTED","reason":"用户要求前期可玩性与道具合成可见性；仅经典前5波调整，首店保底当前武器；独立审核两波购买合成用例、既有闭环测试和浏览器证据。"}
+{"at":"2026-12-14T11:31:07.447Z","type":"regression","exitCode":0,"durationMs":423}
+{"at":"2026-12-14T11:31:07.487Z","type":"status","status":"NEEDS_HUMAN","reason":"Out-of-scope changes: .omx/logs/omx-2026-12-14.jsonl, .omx/logs/turns-2026-12-14.jsonl, .omx/metrics.json, .omx/state/native-stop-state.json, .omx/state/session.json, .omx/state/subagent-tracking.json, .omx/state/tmux-hook-state.json, README.md, tests/game.test.js, .devkit/cases/BROTHER-REF-002.mjs, .devkit/cases/BROTHER-REF-003.mjs, .devkit/cases/BROTHER-REF-004.mjs, .devkit/cases/BROTHER-REF-005.mjs, .devkit/current.json; Protected test/case changes require independent approval: tests/game.test.js"}
+{"at":"2026-12-14T11:31:07.488Z","type":"status","status":"NEEDS_HUMAN","reason":"Verification or scope failed"}

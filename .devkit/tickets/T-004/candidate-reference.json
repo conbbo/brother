@@ -1,0 +1,35 @@
+{
+  "game": "Brotato-inspired local replica, classic mode, Danger 0",
+  "version": "playability adjustment after browser smoke failure",
+  "source": {
+    "kind": "community_wiki",
+    "url": "https://brotato.wiki.spellsandguns.com/Pistol",
+    "revision": "oldid=6783; local browser smoke=2026-12-14",
+    "limitations": "Pistol cooldown is secondary-source backed. Spawn cap, HP, knife range and early enemy stats are explicit playability adjustments, not original-game observations. Browser smoke passed waves 1 and 2 after adjustment."
+  },
+  "caseId": "BROTHER-REF-004",
+  "status": "reported",
+  "input": {
+    "mode": "classic",
+    "character": "balanced",
+    "seed": 1,
+    "firstWaveTicks": 1200
+  },
+  "expected": {
+    "tier1PistolBaseCooldownSeconds": 1.2,
+    "firstWavePhase": "upgrade",
+    "firstWaveMaterialsAtLeast": true,
+    "startingHp": 60
+  },
+  "tolerance": {},
+  "unverified": [
+    "The adjusted early-game numbers are not claimed to match original-game difficulty.",
+    "Long-run 20-wave balance and full original-game enemy scaling remain unverified."
+  ],
+  "evidence": [
+    {
+      "path": ".devkit/evidence/references/pistol-oldid6783.html",
+      "sha256": "280ebb4387d115bdea54074eb27843066ac8997db8950e6dc6ec31fa4b52ccc9"
+    }
+  ]
+}

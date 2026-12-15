@@ -6,6 +6,6 @@
   "scripts": {
     "start": "node tools/serve.mjs",
     "test": "node --test tests/*.test.js",
-    "verify": "devkit verify T-001"
+    "verify": "devkit check"
   }
 }
