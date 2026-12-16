@@ -2,13 +2,25 @@
   "id": "T-008",
   "title": "保留可玩性：完成前两波、首店购买合成和道具图鉴展示，明确这些难度调整不是原作实测。",
   "type": "reference",
-  "status": "READY",
+  "status": "DONE",
   "createdAt": "2026-12-14T11:41:05.232Z",
-  "updatedAt": "2026-12-15T03:59:23.109Z",
+  "updatedAt": "2026-12-15T08:41:45.655Z",
   "repairRounds": 0,
+  "environmentFailures": 3,
   "change": {
-    "status": "REQUESTED",
+    "status": "APPROVED",
     "reason": "正式任务范围已补充承接已独立审查通过的T-002基线；本轮只新增经典前期可玩性、首店合成和图鉴，不扩大原作宣称。浏览器证据在T-008 evidence/browser-final.trace和browser-final-wave2.png。",
-    "requestedAt": "2026-12-14T11:47:45.786Z"
-  }
+    "requestedAt": "2026-12-14T11:47:45.786Z",
+    "approvedAt": "2026-12-15T08:41:37.160Z",
+    "approvedBy": "independent-inspection"
+  },
+  "schemaVersion": 2,
+  "policy": "reference",
+  "repair": null,
+  "environment": {
+    "reason": "spawnSync codex ETIMEDOUT",
+    "recordedAt": "2026-12-15T08:24:41.693Z",
+    "attempts": 3
+  },
+  "migratedAt": "2026-12-15T06:28:34.357Z"
 }

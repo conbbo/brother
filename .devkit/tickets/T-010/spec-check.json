@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "issues": [],
+  "changedFiles": [
+    "README.md",
+    "package.json",
+    "src/main.js",
+    ".github/workflows/deploy.yml",
+    "tools/build.mjs",
+    "tools/verify-build.mjs"
+  ]
+}

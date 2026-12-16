@@ -10,5 +10,9 @@
     "status": "REQUESTED",
     "reason": "用户要求前期可玩性与道具合成可见性；仅经典前5波调整，首店保底当前武器；独立审核两波购买合成用例、既有闭环测试和浏览器证据。",
     "requestedAt": "2026-12-14T11:31:04.029Z"
-  }
+  },
+  "schemaVersion": 2,
+  "policy": "reference",
+  "repair": null,
+  "migratedAt": "2026-12-15T06:28:34.355Z"
 }

@@ -29,15 +29,17 @@ function saveClassicVictory() {
 }
 function saveEndlessRecord() { if (!game.endless) return 0; const best = Math.max(game.wave, Number(localStorage.getItem('brotato-endless-best')) || 0); localStorage.setItem('brotato-endless-best', best); return best; }
 function togglePause() {
-  if (game.phase === 'combat') game.phase = 'paused';
-  else if (game.phase === 'paused') game.phase = 'combat';
+  if (game.phase !== 'combat' && game.phase !== 'paused') return;
+  game.phase = game.phase === 'combat' ? 'paused' : 'combat';
+  keys.clear();
   renderOverlay();
+  updateHud();
 }
 function renderOverlay() {
   overlay.classList.toggle('hidden', game.phase === 'combat');
   if (game.phase === 'combat') return;
   if (game.phase === 'menu') { const roster=selectedMode==='classic'?CLASSIC_CHARACTERS:CHARACTERS; const dangers=selectedMode==='classic'?[0,1,2,3,4,5]:[1,2,3,4,5,6]; overlay.innerHTML = `<div class="panel setup-panel"><span class="eyebrow">CHOOSE YOUR POTATO</span><h2>准备出发</h2><div class="danger-picker"><button class="${selectedMode==='classic'?'selected':''}" data-content-mode="classic">经典模式 · 六角色</button><button class="${selectedMode==='sandbox'?'selected':''}" data-content-mode="sandbox">沙盒模式 · 全内容</button></div><p>${selectedMode==='classic'?'原版构筑与奖惩的精简复刻 · 30件精选道具 · 前5波降低压力':'保留扩展角色、自定义工坊、武器羁绊和无尽模式'}</p><div class="character-grid">${Object.entries(roster).map(([id,character])=>`<button class="character-card ${selectedCharacter===id?'selected':''}" data-character="${id}"><span class="char-icon">${character.icon}</span><strong>${character.name}</strong><small>${character.detail}</small><span class="starting-weapons">推荐：${character.recommended||'自由构筑'}<br>初始：${(selectedMode==='classic'?character.startingWeapons||[character.weaponChoices[0]]:startingArsenal(id)).map(weapon=>`${WEAPONS[weapon]?.icon||'⚔️'} ${WEAPONS[weapon]?.name||weapon}`).join(' · ')}</span></button>`).join('')}</div><span class="eyebrow">DANGER LEVEL</span><div class="danger-picker">${dangers.map(level=>`<button class="${selectedDanger===level?'selected':''}" data-danger="${level}">${level}</button>`).join('')}</div>${selectedMode==='sandbox'?`<span class="eyebrow">GAME MODE</span><div class="danger-picker"><button class="${!selectedEndless?'selected':''}" data-mode="standard">标准 · 20波</button><button class="${selectedEndless?'selected':''}" data-mode="endless">无尽 · 持续增强</button></div>`:''}<div class="panel-actions"><button class="action" data-action="codex">打开图鉴与自定义</button><button class="action primary" data-action="start">开始游戏</button></div></div>`; }
-  else if (game.phase === 'paused') overlay.innerHTML = '<div class="panel"><h2>暂停</h2><p>深呼吸，下一波会更猛烈。</p><button class="action primary" data-action="resume">继续战斗</button><button class="action" data-action="menu">返回角色选择</button></div>';
+  else if (game.phase === 'paused') overlay.innerHTML = '<div class="panel pause-panel"><span class="eyebrow">GAME PAUSED</span><h2>战斗已暂停</h2><p>战斗计时、敌人、投射物与角色移动均已冻结。</p><div class="panel-actions"><button class="action primary" data-action="resume">继续战斗</button><button class="action" data-action="menu">返回角色选择</button></div><p class="pause-hint">按 <kbd>SPACE</kbd> 继续 · 返回角色选择后将开始全新一局</p></div>';
   else if (game.phase === 'upgrade') overlay.innerHTML = `<div class="panel"><span class="eyebrow">WAVE ${game.wave} CLEARED</span><h2>选择一项强化</h2><p>LEVEL ${game.level} · ◆ ${game.materials}${game.pendingUpgrades>1?` · 还需选择 ${game.pendingUpgrades-1} 次`:''}${game.pendingCrates?` · 升级后开启 ${game.pendingCrates} 个宝箱`:''}</p><div class="cards">${game.upgrades.map((item,index)=>`<button class="card" data-upgrade="${index}"><span class="icon">✦</span><strong>${item.name}</strong><small>${item.detail}</small></button>`).join('')}</div><div class="panel-actions"><button class="action" data-action="reroll-upgrades" ${game.materials<Math.max(1,game.wave)?'disabled':''}>刷新强化 ◆ ${Math.max(1,game.wave)}</button></div></div>`;
   else if (game.phase === 'crate') overlay.innerHTML = `<div class="panel"><span class="eyebrow">TREASURE CHEST</span><h2>宝箱奖励二选一</h2><p>剩余 ${game.pendingCrates} 个宝箱 · 选择道具或出售宝箱</p><div class="cards">${game.crateChoices.map((item,index)=>`<button class="card" data-crate="${index}"><span class="icon">${item.icon||'📦'}</span><strong>${item.name}</strong><small>${item.detail}</small></button>`).join('')}</div><div class="panel-actions"><button class="action" data-action="sell-crate">卖掉宝箱</button></div></div>`;
   else if (game.phase === 'shop') overlay.innerHTML = `<div class="panel shop-panel"><span class="eyebrow">WAVE ${game.wave} / SHOP</span><h2>补给商店 <small style="color:#cee99c">◆ ${game.materials}${game.mode==='sandbox'?`　◈ ${game.specialMaterials}`:''}</small></h2><p class="shop-guide"><strong>合成：</strong>购买同名同阶武器凑成 2 把，点击下方高亮的「合成」按钮，获得 1 把高一阶武器。锁定可保留商品到下一波。</p><div class="cards">${game.shop.map((item,index)=>{const data=item.kind==='weapon'?WEAPONS[item.id]:gameItems(game)[item.id]||UPGRADES.find(entry=>entry.id===item.id)||item;const owned=item.kind==='weapon'?game.weapons.filter(weapon=>weapon.id===item.id&&weapon.tier===(item.tier||1)).length:game.inventory.find(ownedItem=>ownedItem.id===item.id)?.count||0;const pair=item.kind==='weapon'&&owned===1;return `<div class="shop-card"><button class="shop-lock ${item.locked?'locked':''}" data-lock="${index}">${item.locked?'🔒 已锁定':'🔓 锁定'}</button><button class="card ${pair?'pair-card':''}" data-buy="${index}" ${item.sold||game.materials<item.price?'disabled':''}><span class="icon">${data.icon||'📦'}</span><strong>${item.sold?'已购买':`${data.name}${item.kind==='weapon'?` ${['','Ⅰ','Ⅱ','Ⅲ'][item.tier||1]}`:''}`}</strong><small class="item-detail">${item.kind==='weapon'?`${Math.round(data.damage*(1+((item.tier||1)-1)*0.85))} 伤害 · ${data.cooldown}s 冷却 · ${data.range} 范围${data.pierce?` · 穿透 ${data.pierce}`:''}${data.pellets?` · ${data.pellets} 弹丸`:''}${data.chain?` · 连锁 ${data.chain}`:''}${data.burn?' · 燃烧':''}`:data.detail}</small><span class="owned-badge">已有 ${owned}${pair?' · 购买后可合成':''}</span><span class="price">◆ ${item.price}</span></button></div>`}).join('')}</div><div class="loadout-actions">${game.weapons.map((weapon,index)=>{const canCombine=weapon.tier<4&&game.weapons.some((other,otherIndex)=>otherIndex!==index&&other.id===weapon.id&&other.tier===weapon.tier);return `<button class="action ${canCombine?'combine':''}" data-combine="${index}" ${canCombine?'':'disabled'}>${WEAPONS[weapon.id].name} ${['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'][weapon.tier]}${canCombine?` · 合成 ${['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'][weapon.tier+1]} 阶`:''}</button><button class="action recycle" data-recycle="${index}" ${game.weapons.length<=1?'disabled':''}>回收 ${WEAPONS[weapon.id].name}</button>`}).join('')}</div>${shopLoadout()}<details class="item-catalog"><summary>浏览本模式道具图鉴 · ${Object.keys(gameItems(game)).length} 件</summary><div>${Object.values(gameItems(game)).map(item=>`<span>${item.icon||'📦'} <strong>${item.name}</strong><small>${item.detail}</small></span>`).join('')}</div></details><div class="panel-actions">${game.mode==='sandbox'?`<button class="action" data-action="heal" ${game.specialMaterials<1||game.player.hp>=game.stats.maxHp?'disabled':''}>核心修复 +20 HP ◈1</button>`:''}<button class="action" data-action="reroll" ${game.materials<game.wave?'disabled':''}>刷新 ◆ ${game.wave}</button><button class="action primary" data-action="next">开始第 ${game.wave+1} 波 →</button></div></div>`;
@@ -80,11 +82,16 @@ overlay.addEventListener('click', event => {
   renderOverlay(); updateHud();
 });
 document.querySelector('#pause').addEventListener('click', togglePause);
-window.addEventListener('keydown', event => { keys.add(event.code); if (event.code === 'Space') { event.preventDefault(); togglePause(); } });
+window.addEventListener('keydown', event => { if (event.code === 'Space') { event.preventDefault(); if (!event.repeat) togglePause(); return; } keys.add(event.code); });
 window.addEventListener('keyup', event => keys.delete(event.code));
 window.addEventListener('blur', () => { keys.clear(); if (game.phase === 'combat') { game.phase = 'paused'; renderOverlay(); } });
 
 function updateHud() {
+  const pauseButton = document.querySelector('#pause');
+  pauseButton.textContent = game.phase === 'paused' ? '▶' : 'Ⅱ';
+  pauseButton.title = game.phase === 'paused' ? '继续战斗（空格键）' : '暂停战斗（空格键）';
+  pauseButton.setAttribute('aria-label', pauseButton.title);
+  pauseButton.setAttribute('aria-pressed', String(game.phase === 'paused'));
   document.querySelector('#character-name').textContent = (game.mode==='classic'?CLASSIC_CHARACTERS:CHARACTERS)[game.characterId].name;
   document.querySelector('#danger-level').textContent = game.danger;
   document.querySelector('#game-mode').textContent = game.mode==='classic'?'经典 · 20波':game.endless ? `沙盒无尽 · 最高 ${Math.max(game.wave, Number(localStorage.getItem('brotato-endless-best')) || 0)} 波` : '沙盒 · 20波';
@@ -114,7 +121,7 @@ function updateHud() {
 
 function draw() {
   context.save();
-  if(game.shake>0)context.translate((Math.random()-.5)*game.shake*18,(Math.random()-.5)*game.shake*18);
+  if(game.phase==='combat'&&game.shake>0)context.translate((Math.random()-.5)*game.shake*18,(Math.random()-.5)*game.shake*18);
   context.clearRect(0,0,1200,700);
   const gradient=context.createRadialGradient(600,350,30,600,350,700);gradient.addColorStop(0,'#3b5639');gradient.addColorStop(1,'#1d3026');context.fillStyle=gradient;context.fillRect(0,0,1200,700);
   context.strokeStyle='#ffffff08';context.lineWidth=1;

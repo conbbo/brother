@@ -10,5 +10,9 @@
     "status": "REQUESTED",
     "reason": "用户要求保留可玩性并完善可见性；独立审核前期难度、首店当前武器保底、既有闭环测试及任务证据；保留原作证据边界。",
     "requestedAt": "2026-12-14T11:27:40.515Z"
-  }
+  },
+  "schemaVersion": 2,
+  "policy": "reference",
+  "repair": null,
+  "migratedAt": "2026-12-15T06:28:34.354Z"
 }

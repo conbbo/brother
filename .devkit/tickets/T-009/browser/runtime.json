@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:{port}",
+  "start": [
+    "npm",
+    "start"
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "mobile": true,
+  "deviceScaleFactor": 2,
+  "network": {
+    "profile": "slow-3g"
+  },
+  "root": "/Users/kongbo/data/git/kb/brother"
+}

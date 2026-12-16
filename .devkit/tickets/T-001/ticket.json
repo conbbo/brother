@@ -6,5 +6,9 @@
   "createdAt": "2026-12-14T07:54:24.315Z",
   "updatedAt": "2026-12-14T08:10:05.766Z",
   "repairRounds": 0,
-  "change": null
+  "change": null,
+  "schemaVersion": 2,
+  "policy": "reference",
+  "repair": null,
+  "migratedAt": "2026-12-15T06:28:34.351Z"
 }

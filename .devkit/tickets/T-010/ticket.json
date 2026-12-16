@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "id": "T-010",
+  "title": "执行 devkit verify，校验当前项目正常后提交代码到 git 并发布构建产物",
+  "type": "feature",
+  "policy": "feature",
+  "status": "VERIFYING",
+  "createdAt": "2026-12-16T03:19:58.607Z",
+  "updatedAt": "2026-12-16T03:25:41.021Z",
+  "repairRounds": 2,
+  "environmentFailures": 0,
+  "change": null,
+  "repair": {
+    "failureClass": "PRODUCT",
+    "reason": "{\"pass\": false, \"error\": \"Application server exited before browser verification\"}\n",
+    "automatic": false,
+    "round": 2,
+    "maxRepairRounds": 2,
+    "createdAt": "2026-12-16T03:25:15.078Z",
+    "instructions": "自动返工次数已用完，需要检查需求或调整工单预算。"
+  },
+  "environment": null
+}

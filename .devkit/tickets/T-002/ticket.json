@@ -10,5 +10,9 @@
     "status": "REQUESTED",
     "reason": "用户已明确授权自动处理 DevKit 检查、修复和独立审查；批准本轮基本闭环必要的回归测试、参考用例、当前任务记录、说明文档，以及工具配置与已有运行状态；不放宽原作行为预期。",
     "requestedAt": "2026-12-14T11:07:30.390Z"
-  }
+  },
+  "schemaVersion": 2,
+  "policy": "reference",
+  "repair": null,
+  "migratedAt": "2026-12-15T06:28:34.353Z"
 }

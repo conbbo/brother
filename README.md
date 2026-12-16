@@ -8,6 +8,16 @@ npm start
 
 打开 http://localhost:4173。WASD / 方向键移动，武器自动攻击，空格暂停。
 
+## 构建与发布
+
+```sh
+npm run build
+```
+
+生成无需额外服务的静态站点 `dist/`。推送到 `master` 后，GitHub Actions 自动运行测试、构建并发布到 GitHub Pages：
+
+https://conbbo.github.io/brother/
+
 ## 当前范围
 
 ### 经典模式（默认）

@@ -1,5 +1,6 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "inspectorModel": "auto/deepseek-v4.1-flash",
   "policy": "reference",
   "commands": {
     "regression": [
@@ -16,6 +17,28 @@
     "src/",
     "index.html",
     "AGENTS.md",
-    "package.json"
-  ]
+    "package.json",
+    "README.md",
+    ".gitignore",
+    ".github/workflows/",
+    "tools/"
+  ],
+  "inspectorRetries": 2,
+  "inspectorRetryDelayMs": 1000,
+  "browser": {
+    "url": "http://127.0.0.1:{port}",
+    "start": [
+      "node",
+      "tools/verify-build.mjs"
+    ],
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "mobile": true,
+    "deviceScaleFactor": 2,
+    "network": {
+      "profile": "slow-3g"
+    }
+  }
 }

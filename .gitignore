@@ -4,6 +4,7 @@
 .devkit/tickets/*/verdict.json
 .devkit/tickets/*/inspector*
 .devkit/tickets/T-005-candidate.tmp
+dist/
 .omx/logs/
 .omx/state/
 .omx/metrics.json

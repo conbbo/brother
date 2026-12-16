@@ -10,5 +10,9 @@
     "status": "REQUESTED",
     "reason": "恢复此前已独立审批的完整基本闭环和测试基线；本轮仅新增经典前期可玩性、道具图鉴、首店合成和干净浏览器轨迹。",
     "requestedAt": "2026-12-14T11:34:38.193Z"
-  }
+  },
+  "schemaVersion": 2,
+  "policy": "reference",
+  "repair": null,
+  "migratedAt": "2026-12-15T06:28:34.356Z"
 }

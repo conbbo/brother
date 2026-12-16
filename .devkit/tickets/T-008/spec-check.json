@@ -1,7 +1,5 @@
 {
   "pass": true,
   "issues": [],
-  "changedFiles": [
-    "package.json"
-  ]
+  "changedFiles": []
 }

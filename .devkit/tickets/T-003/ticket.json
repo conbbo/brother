@@ -10,5 +10,9 @@
     "status": "REQUESTED",
     "reason": "用户授权修复前期可玩性和信息可见性；仅经典前5波调整，首店保证当前武器；更新对照用例准确断言波末阶段、材料、生命；保留既有闭环测试、文档、工具配置与运行状态。",
     "requestedAt": "2026-12-14T11:27:18.926Z"
-  }
+  },
+  "schemaVersion": 2,
+  "policy": "reference",
+  "repair": null,
+  "migratedAt": "2026-12-15T06:28:34.354Z"
 }
